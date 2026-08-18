@@ -3,161 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Become 是一个记录学习、项目、日记与每日行动的个人成长空间。"
-    />
-    <title>Become · 记录今天</title>
+    <meta name="description" content="Become 是一个记录自己正在成为谁的个人成长空间。" />
+    <title>Become · 今天</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-page="home">
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="Become 首页">
-          <span class="brand-mark" aria-hidden="true">B</span>
-          <span>Become</span>
-        </a>
-        <time class="today-date" id="today-date"></time>
+        <a class="brand" href="index.html" aria-label="Become 首页"><span class="brand-mark" aria-hidden="true">B</span><span>Become</span></a>
+        <div class="topbar-actions"><time class="today-date" id="today-date"></time><a class="global-profile" href="profile.html" aria-label="打开我的页面"><span class="global-avatar" data-global-avatar>我</span><span data-global-nickname>我</span></a></div>
       </header>
 
-      <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-          <div>
-            <p class="eyebrow" id="greeting">你好，今天也要向前一点</p>
-            <h1 id="hero-title">记录今天，<br />成为更好的自己</h1>
-            <p class="hero-copy">不追求巨大的改变，只认真保存每一次行动。</p>
-          </div>
+      <main>
+        <section class="home-intro" aria-labelledby="home-title">
+          <p class="eyebrow" id="greeting">为今天留下一点痕迹</p>
+          <h1 id="home-title">今天的我</h1>
+          <p class="home-belief">“<span data-global-belief>记录今天，成为更好的自己。</span>”</p>
+        </section>
 
-          <div class="progress-card" aria-label="今日成长进度">
-            <div class="progress-heading">
-              <div>
-                <span>今日成长</span>
-                <strong id="progress-label">0 / 4</strong>
+        <section class="journal-card" aria-labelledby="journal-heading">
+          <form id="journal-form">
+            <fieldset class="status-fieldset">
+              <legend id="journal-heading">此刻是什么状态？</legend>
+              <div class="status-grid" id="status-grid">
+                <button class="status-chip" type="button" data-status="good" data-icon="😊" data-label="状态不错" aria-pressed="false">😊 <span>状态不错</span></button>
+                <button class="status-chip" type="button" data-status="study" data-icon="📚" data-label="学习" aria-pressed="false">📚 <span>学习</span></button>
+                <button class="status-chip" type="button" data-status="work" data-icon="💻" data-label="项目/工作推进" aria-pressed="false">💻 <span>项目/工作</span></button>
+                <button class="status-chip" type="button" data-status="exercise" data-icon="🏃" data-label="运动" aria-pressed="false">🏃 <span>运动</span></button>
+                <button class="status-chip" type="button" data-status="travel" data-icon="🌄" data-label="旅行" aria-pressed="false">🌄 <span>旅行</span></button>
+                <button class="status-chip" type="button" data-status="rest" data-icon="😴" data-label="休息" aria-pressed="false">😴 <span>休息</span></button>
+                <button class="status-chip" type="button" data-status="low" data-icon="💭" data-label="状态不好" aria-pressed="false">💭 <span>状态不好</span></button>
+                <button class="status-chip" type="button" data-status="custom" data-icon="✨" data-label="自定义" aria-pressed="false">✨ <span>自定义</span></button>
               </div>
-              <span class="progress-percent" id="progress-percent">0%</span>
+            </fieldset>
+
+            <div class="custom-status" id="custom-status-wrap" hidden>
+              <label for="custom-status-input">给这个状态起个名字</label>
+              <input id="custom-status-input" type="text" maxlength="12" placeholder="例如：阅读、见朋友" autocomplete="off" />
             </div>
-            <div
-              class="progress-track"
-              role="progressbar"
-              aria-label="今日成长进度"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-              id="progress-track"
-            >
-              <span id="progress-bar"></span>
+
+            <label class="entry-label" for="journal-input">用一句话记录现在</label>
+            <div class="quick-entry">
+              <input id="journal-input" type="text" maxlength="300" placeholder="今天发生了什么？" autocomplete="off" />
+              <button class="save-button" type="submit">记下</button>
             </div>
-            <p>完成一点，也值得被看见。</p>
+            <div class="quick-photo-row"><label class="quick-photo-button"><span aria-hidden="true">＋</span> 添加照片<input id="quick-photos" type="file" accept="image/*" multiple /></label><p class="save-hint">日期和时间会自动保存</p></div>
+            <div class="photo-preview quick-photo-preview" id="quick-photo-preview"></div>
+          </form>
+        </section>
+
+        <section class="home-moments" id="home-moments" hidden aria-labelledby="moments-title"><div class="section-heading"><div><p class="section-kicker">Today moments</p><h2 id="moments-title">今天留下的片刻</h2></div><a class="section-link" href="records.html">全部记录</a></div><div class="moment-list" id="moment-list"></div></section>
+
+        <section class="overview-section" aria-labelledby="overview-title">
+          <div class="section-heading"><div><p class="section-kicker">A quiet glance</p><h2 id="overview-title">今天，一眼就好</h2></div></div>
+          <div class="overview-grid">
+            <a class="overview-card" href="goals.html#daily-goals">
+              <span class="overview-icon" aria-hidden="true">○</span>
+              <span class="overview-content"><small>今日目标</small><strong id="daily-goal-overview">还没有写下目标</strong><span id="daily-goal-detail">让方向轻一点，也清楚一点</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="overview-card" href="goals.html#long-term-goals">
+              <span class="overview-icon overview-icon--green" aria-hidden="true">↗</span>
+              <span class="overview-content"><small>长期方向</small><strong id="long-goal-overview">还没有长期目标</strong><span id="long-goal-detail">想一想，你正在成为谁</span></span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 
-        <section class="section" aria-labelledby="goals-title">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">Today</p>
-              <h2 id="goals-title">今日目标</h2>
-            </div>
-            <span class="count-badge" id="goal-count">0 项</span>
-          </div>
-
-          <div class="surface goals-card">
-            <form class="goal-form" id="goal-form">
-              <label class="sr-only" for="goal-input">添加今日目标</label>
-              <input
-                id="goal-input"
-                name="goal"
-                type="text"
-                maxlength="60"
-                placeholder="今天最重要的一件事…"
-                autocomplete="off"
-              />
-              <button type="submit" aria-label="添加目标">添加</button>
-            </form>
-
-            <ul class="goal-list" id="goal-list"></ul>
-            <p class="empty-state" id="goal-empty">写下一个小目标，让今天有清晰的方向。</p>
-          </div>
+        <section class="quick-links" aria-label="快速入口">
+          <a href="records.html"><span><small>今日已记录</small><strong id="record-overview">0 个片刻</strong></span><span aria-hidden="true">查看时间线 →</span></a>
+          <a href="goals.html"><span><small>目标空间</small><strong>看看方向</strong></span><span aria-hidden="true">进入目标页 →</span></a>
         </section>
 
-        <section class="section" aria-labelledby="records-title">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">Keep growing</p>
-              <h2 id="records-title">成长记录</h2>
-            </div>
-          </div>
-
-          <div class="record-grid">
-            <button class="record-card record-card--study" type="button" data-module="学习记录">
-              <span class="record-icon" aria-hidden="true">学</span>
-              <span class="record-content">
-                <strong>学习记录</strong>
-                <small>保存新知识与思考</small>
-              </span>
-              <span class="record-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <button class="record-card record-card--project" type="button" data-module="项目记录">
-              <span class="record-icon" aria-hidden="true">项</span>
-              <span class="record-content">
-                <strong>项目记录</strong>
-                <small>看见每一步推进</small>
-              </span>
-              <span class="record-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <button class="record-card record-card--life" type="button" data-module="生活日记">
-              <span class="record-icon" aria-hidden="true">记</span>
-              <span class="record-content">
-                <strong>生活日记</strong>
-                <small>收藏普通日子的光</small>
-              </span>
-              <span class="record-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-        </section>
-
-        <section class="section" aria-labelledby="habits-title">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">Daily rhythm</p>
-              <h2 id="habits-title">每日打卡</h2>
-            </div>
-            <span class="count-badge" id="habit-count">0 / 4</span>
-          </div>
-
-          <div class="habit-grid" id="habit-grid">
-            <button class="habit-card" type="button" data-habit="read" aria-pressed="false">
-              <span class="habit-symbol" aria-hidden="true">📖</span>
-              <span><strong>阅读</strong><small>读一点喜欢的内容</small></span>
-              <span class="habit-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="habit-card" type="button" data-habit="exercise" aria-pressed="false">
-              <span class="habit-symbol" aria-hidden="true">🏃</span>
-              <span><strong>运动</strong><small>让身体保持活力</small></span>
-              <span class="habit-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="habit-card" type="button" data-habit="focus" aria-pressed="false">
-              <span class="habit-symbol" aria-hidden="true">🎯</span>
-              <span><strong>专注</strong><small>完成一次深度投入</small></span>
-              <span class="habit-check" aria-hidden="true">✓</span>
-            </button>
-            <button class="habit-card" type="button" data-habit="sleep" aria-pressed="false">
-              <span class="habit-symbol" aria-hidden="true">🌙</span>
-              <span><strong>早睡</strong><small>为明天补充能量</small></span>
-              <span class="habit-check" aria-hidden="true">✓</span>
-            </button>
-          </div>
-        </section>
+        <a class="future-whisper" href="profile.html" data-has-future hidden><span class="future-whisper-icon" aria-hidden="true">✦</span><span><small>给未来的我</small><strong data-global-future></strong></span><span class="card-arrow" aria-hidden="true">→</span></a>
       </main>
 
-      <footer class="footer">
-        <span>Become</span>
-        <span>数据仅保存在当前浏览器</span>
-      </footer>
+      <footer class="footer"><span>Become</span><span>记录我正在成为谁</span></footer>
     </div>
 
+    <nav class="bottom-nav" aria-label="主要导航">
+      <a href="index.html" data-nav="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7v9a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg></span><small>今天</small></a>
+      <a href="records.html" data-nav="records"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><small>记录</small></a>
+      <a href="goals.html" data-nav="goals"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><small>目标</small></a>
+      <a href="profile.html" data-nav="profile"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.7-3.6 3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/></svg></span><small>我的</small></a>
+    </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
+    <script type="module" src="js/home.js"></script>
   </body>
 </html>
